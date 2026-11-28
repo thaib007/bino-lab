@@ -1,0 +1,24 @@
+{
+  "name": "বিজ্ঞানাগার (BigyanLab BD)",
+  "short_name": "BigyanLab",
+  "description": "এনসিটিবি পাঠ্যক্রমভিত্তিক গ্যামিফায়েড ভার্চুয়াল সায়েন্স ল্যাব (Physics, Chemistry, Biology)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "lang": "bn",
+  "categories": ["education", "science", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
