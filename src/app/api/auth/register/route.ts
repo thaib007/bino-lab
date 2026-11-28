@@ -1,18 +1,10 @@
 import { db } from "@/db";
-import { ensureAuthSchema } from "@/db/ensure-auth";
 import { users } from "@/db/schema";
 import { toPublicUser } from "@/lib/current-user";
-import { hashPassword } from "@/lib/password";
+import { consumeEmailCode, isValidEmail, normalizeEmail } from "@/lib/email-code";
 import { setSessionCookie } from "@/lib/session";
-import { eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
-
-const GRADES = ["Class 9", "Class 10", "Class 11", "Class 12"];
-
-function clean(value: unknown, max: number) {
-  return String(value ?? "").trim().slice(0, max);
-}
 
 export async function POST(req: Request) {
   try {
@@ -22,43 +14,29 @@ export async function POST(req: Request) {
         { status: 503 },
       );
     }
-    await ensureAuthSchema();
     const body = await req.json();
-    const name = clean(body.name, 80);
-    const email = clean(body.email, 160).toLowerCase();
-    const password = String(body.password ?? "");
-    const grade = GRADES.includes(body.grade) ? body.grade : "Class 10";
-    const institution = clean(body.institution, 120);
-
-    if (name.length < 2) {
-      return Response.json({ success: false, error: "Name is too short" }, { status: 400 });
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return Response.json({ success: false, error: "Enter a valid email" }, { status: 400 });
-    }
-    if (password.length < 8 || password.length > 128) {
-      return Response.json(
-        { success: false, error: "Password must be 8 to 128 characters" },
-        { status: 400 },
-      );
+    const email = normalizeEmail(body.email);
+    if (!email || !isValidEmail(email)) {
+      return Response.json({ success: false, error: "Email is required" }, { status: 400 });
     }
 
-    const existing = await db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
-    if (existing.length > 0) {
-      return Response.json(
-        { success: false, error: "An account with this email already exists" },
-        { status: 409 },
-      );
+    const consumed = await consumeEmailCode("register", email, String(body.code ?? ""));
+    if (!consumed.ok) {
+      return Response.json({ success: false, error: consumed.error }, { status: consumed.status });
+    }
+    const payload = consumed.payload;
+    if (!payload?.name || !payload.passwordHash) {
+      return Response.json({ success: false, error: "The code is incorrect or expired" }, { status: 401 });
     }
 
     const [created] = await db
       .insert(users)
       .values({
-        name,
+        name: payload.name,
         email,
-        passwordHash: await hashPassword(password),
-        grade,
-        institution,
+        passwordHash: payload.passwordHash,
+        grade: payload.grade || "Class 10",
+        institution: payload.institution || "",
         xp: 0,
         streakDays: 0,
         level: "শিক্ষানবিস বিজ্ঞানী (Junior Apprentice)",
@@ -70,7 +48,14 @@ export async function POST(req: Request) {
     await setSessionCookie(created.id);
     return Response.json({ success: true, user: toPublicUser(created) });
   } catch (error) {
-    console.error("Register failed", error);
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("users_email_unique") || message.includes("duplicate key")) {
+      return Response.json(
+        { success: false, error: "An account with this email already exists" },
+        { status: 409 },
+      );
+    }
+    console.error("Register failed", error instanceof Error ? error.name : "error");
     return Response.json({ success: false, error: "Could not create the account" }, { status: 500 });
   }
 }

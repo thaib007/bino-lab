@@ -23,6 +23,17 @@ export function ensureAuthSchema() {
         updated_at timestamp DEFAULT now() NOT NULL
       );
       ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash text;
+      CREATE TABLE IF NOT EXISTS email_codes (
+        id serial PRIMARY KEY,
+        email text NOT NULL,
+        purpose text NOT NULL,
+        code_hash text NOT NULL,
+        payload jsonb,
+        attempts integer DEFAULT 0 NOT NULL,
+        expires_at timestamp NOT NULL,
+        created_at timestamp DEFAULT now() NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS email_codes_lookup ON email_codes (email, purpose, created_at DESC);
     `)
     .then(() => undefined);
   return ready;

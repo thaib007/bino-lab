@@ -17,15 +17,19 @@ const copy = {
     register: "রেজিস্টার",
     loginTitle: "তোমার অ্যাকাউন্টে ঢোকো",
     registerTitle: "নতুন শিক্ষার্থী অ্যাকাউন্ট",
-    loginHint: "XP, নোটবুক আর ব্যাজ এই অ্যাকাউন্টে সেভ হবে।",
-    registerHint: "নাম, ইমেইল আর পাসওয়ার্ড দিয়ে শুরু করো। পাসওয়ার্ড কমপক্ষে ৮ অক্ষর।",
+    loginHint: "ইমেইল আর পাসওয়ার্ড দাও। মেইলে আসা ৬ সংখ্যার কোড দিয়ে লগইন হবে।",
+    registerHint: "ইমেইল বাধ্যতামূলক। মেইলে আসা কোড দিয়ে অ্যাকাউন্ট তৈরি হবে।",
+    codeHint: "এই ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটা বসাও।",
     name: "নাম",
     email: "ইমেইল",
     password: "পাসওয়ার্ড",
+    code: "মেইল কোড",
     grade: "শ্রেণি",
     institution: "প্রতিষ্ঠান (ঐচ্ছিক)",
-    submitLogin: "লগইন করো",
-    submitRegister: "অ্যাকাউন্ট খোলো",
+    sendCode: "কোড পাঠাও",
+    resend: "আবার কোড পাঠাও",
+    submitLogin: "কোড দিয়ে লগইন",
+    submitRegister: "কোড দিয়ে অ্যাকাউন্ট খোলো",
     working: "অপেক্ষা করো…",
     haveAccount: "অ্যাকাউন্ট আছে?",
     noAccount: "অ্যাকাউন্ট নেই?",
@@ -45,6 +49,12 @@ const copy = {
       "An account with this email already exists": "এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।",
       "Could not create the account": "অ্যাকাউন্ট তৈরি হয়নি। আবার চেষ্টা করো।",
       "Could not sign in": "লগইন হয়নি। আবার চেষ্টা করো।",
+      "Email is required": "ইমেইল দিতেই হবে।",
+      "Email delivery is not configured": "মেইল পাঠানোর সেটআপ এখনো হয়নি।",
+      "Could not send the email code": "কোড মেইল যায়নি। আবার চেষ্টা করো।",
+      "Wait a minute before asking for another code": "আরেকটা কোডের জন্য এক মিনিট অপেক্ষা করো।",
+      "Enter the 6-digit code from your email": "মেইলে আসা ৬ সংখ্যার কোড দাও।",
+      "The code is incorrect or expired": "কোড ভুল, অথবা সময় শেষ। নতুন কোড নাও।",
     } as Record<string, string>,
   },
   en: {
@@ -54,15 +64,19 @@ const copy = {
     register: "Register",
     loginTitle: "Sign in to your lab",
     registerTitle: "Create a student account",
-    loginHint: "XP, notebook entries, and badges stay on this account.",
-    registerHint: "Use your name, email, and a password of at least 8 characters.",
+    loginHint: "Enter your email and password. Then use the 6-digit code sent to that email.",
+    registerHint: "Email is required. The account is created only after you enter the code from your inbox.",
+    codeHint: "A 6-digit code was sent to this email. Enter it below.",
     name: "Name",
     email: "Email",
     password: "Password",
+    code: "Email code",
     grade: "Grade",
     institution: "Institution (optional)",
-    submitLogin: "Log in",
-    submitRegister: "Create account",
+    sendCode: "Send code",
+    resend: "Send a new code",
+    submitLogin: "Log in with code",
+    submitRegister: "Create account with code",
     working: "Please wait…",
     haveAccount: "Already registered?",
     noAccount: "New here?",
@@ -85,6 +99,8 @@ export function AuthScreen() {
   const [password, setPassword] = useState("");
   const [grade, setGrade] = useState<(typeof GRADES)[number]>("Class 10");
   const [institution, setInstitution] = useState("");
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState<"details" | "code">("details");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -95,11 +111,36 @@ export function AuthScreen() {
 
   const text = copy[lang];
 
+  function showError(raw: string) {
+    setError(lang === "bn" ? text.errors[raw] || raw : raw);
+  }
+
   function switchMode(next: Mode) {
     setMode(next);
+    setStep("details");
+    setCode("");
     setError("");
     const url = next === "register" ? "/login?mode=register" : "/login";
     window.history.replaceState(null, "", url);
+  }
+
+  async function requestCode() {
+    const payload =
+      mode === "register"
+        ? { purpose: "register", name, email, password, grade, institution }
+        : { purpose: "login", email, password };
+    const res = await fetch("/api/auth/email-code", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({ success: false, error: "Could not send the email code" }));
+    if (!res.ok || !data.success) {
+      showError(String(data.error || "Could not send the email code"));
+      return false;
+    }
+    setStep("code");
+    return true;
   }
 
   async function onSubmit(event: React.FormEvent) {
@@ -107,19 +148,18 @@ export function AuthScreen() {
     setBusy(true);
     setError("");
     try {
-      const payload =
-        mode === "register"
-          ? { name, email, password, grade, institution }
-          : { email, password };
+      if (step === "details") {
+        await requestCode();
+        return;
+      }
       const res = await fetch(mode === "register" ? "/api/auth/register" : "/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ email, code }),
       });
       const data = await res.json().catch(() => ({ success: false, error: "Could not sign in" }));
       if (!res.ok || !data.success) {
-        const raw = String(data.error || "Could not sign in");
-        setError(lang === "bn" ? text.errors[raw] || raw : raw);
+        showError(String(data.error || "Could not sign in"));
         return;
       }
       window.location.assign("/");
@@ -185,11 +225,11 @@ export function AuthScreen() {
             {mode === "login" ? text.loginTitle : text.registerTitle}
           </h1>
           <p className="text-sm text-slate-400 mt-1 mb-5">
-            {mode === "login" ? text.loginHint : text.registerHint}
+            {step === "code" ? text.codeHint : mode === "login" ? text.loginHint : text.registerHint}
           </p>
 
           <form onSubmit={onSubmit} className="space-y-4">
-            {mode === "register" && (
+            {step === "details" && mode === "register" && (
               <label className="block text-xs font-medium text-slate-300">
                 {text.name}
                 <input
@@ -203,33 +243,37 @@ export function AuthScreen() {
               </label>
             )}
 
-            <label className="block text-xs font-medium text-slate-300">
-              {text.email}
-              <input
-                required
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-emerald-500"
-              />
-            </label>
+            {step === "details" && (
+              <>
+                <label className="block text-xs font-medium text-slate-300">
+                  {text.email}
+                  <input
+                    required
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-emerald-500"
+                  />
+                </label>
 
-            <label className="block text-xs font-medium text-slate-300">
-              {text.password}
-              <input
-                required
-                type="password"
-                minLength={8}
-                maxLength={128}
-                autoComplete={mode === "register" ? "new-password" : "current-password"}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-emerald-500"
-              />
-            </label>
+                <label className="block text-xs font-medium text-slate-300">
+                  {text.password}
+                  <input
+                    required
+                    type="password"
+                    minLength={8}
+                    maxLength={128}
+                    autoComplete={mode === "register" ? "new-password" : "current-password"}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white outline-none focus:border-emerald-500"
+                  />
+                </label>
+              </>
+            )}
 
-            {mode === "register" && (
+            {step === "details" && mode === "register" && (
               <>
                 <label className="block text-xs font-medium text-slate-300">
                   {text.grade}
@@ -257,6 +301,24 @@ export function AuthScreen() {
               </>
             )}
 
+            {step === "code" && (
+              <label className="block text-xs font-medium text-slate-300">
+                {text.code}
+                <input
+                  required
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  minLength={6}
+                  maxLength={6}
+                  value={code}
+                  onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                  className="mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-lg tracking-[0.4em] text-white outline-none focus:border-emerald-500"
+                />
+                <span className="mt-1 block text-[11px] text-slate-500">{email}</span>
+              </label>
+            )}
+
             {error && (
               <p className="text-sm text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
                 {error}
@@ -268,8 +330,34 @@ export function AuthScreen() {
               disabled={busy}
               className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-sm font-semibold"
             >
-              {busy ? text.working : mode === "login" ? text.submitLogin : text.submitRegister}
+              {busy
+                ? text.working
+                : step === "details"
+                  ? text.sendCode
+                  : mode === "login"
+                    ? text.submitLogin
+                    : text.submitRegister}
             </button>
+            {step === "code" && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  setError("");
+                  try {
+                    await requestCode();
+                  } catch {
+                    setError(lang === "bn" ? "নেটওয়ার্ক সমস্যা। আবার চেষ্টা করো।" : "Network problem. Try again.");
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                className="w-full py-2 rounded-xl border border-slate-700 text-slate-300 text-xs font-semibold hover:border-emerald-500/40"
+              >
+                {text.resend}
+              </button>
+            )}
           </form>
 
           <p className="text-xs text-slate-400 mt-4">

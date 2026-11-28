@@ -79,6 +79,8 @@ npx drizzle-kit push
 | --- | --- | --- |
 | `DATABASE_URL` | For saved progress and accounts | Neon or Supabase Postgres URL |
 | `AUTH_SECRET` | For the login cookie in production | Long random string. A dev fallback exists, but production should set its own |
+| `SMTP_USER` `SMTP_PASS` | To email the 6-digit code | Gmail or another SMTP account. `SMTP_HOST` defaults to `smtp.gmail.com` and `SMTP_PORT` to `465` |
+| `RESEND_API_KEY` | Alternative to SMTP | Sends the same code through Resend |
 | `NEXT_PUBLIC_APP_URL` | No | Canonical URL in `robots.txt` and `sitemap.xml` |
 
 ## API
@@ -86,8 +88,9 @@ npx drizzle-kit push
 | Method | Path | Role |
 | --- | --- | --- |
 | `GET` `POST` | `/api/simulation` | Formulas and a calculation for one practical |
-| `POST` | `/api/auth/register` | Create a student account and set the session cookie |
-| `POST` | `/api/auth/login` | Sign in with email and password |
+| `POST` | `/api/auth/email-code` | Email a 6-digit code for register or login |
+| `POST` | `/api/auth/register` | Create the account after the email code matches |
+| `POST` | `/api/auth/login` | Sign in after the email code matches |
 | `POST` | `/api/auth/logout` | Clear the session cookie |
 | `GET` | `/api/auth/me` | Current student, or `authenticated: false` |
 | `GET` `POST` | `/api/profile` | Signed-in student card, XP, language |

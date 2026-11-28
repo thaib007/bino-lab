@@ -1,8 +1,7 @@
 import { db } from "@/db";
-import { ensureAuthSchema } from "@/db/ensure-auth";
 import { users } from "@/db/schema";
 import { toPublicUser } from "@/lib/current-user";
-import { verifyPassword } from "@/lib/password";
+import { consumeEmailCode, isValidEmail, normalizeEmail } from "@/lib/email-code";
 import { setSessionCookie } from "@/lib/session";
 import { eq } from "drizzle-orm";
 
@@ -16,13 +15,20 @@ export async function POST(req: Request) {
         { status: 503 },
       );
     }
-    await ensureAuthSchema();
     const body = await req.json();
-    const email = String(body.email ?? "").trim().toLowerCase();
-    const password = String(body.password ?? "");
+    const email = normalizeEmail(body.email);
+    if (!email || !isValidEmail(email)) {
+      return Response.json({ success: false, error: "Email is required" }, { status: 400 });
+    }
+
+    const consumed = await consumeEmailCode("login", email, String(body.code ?? ""));
+    if (!consumed.ok) {
+      return Response.json({ success: false, error: consumed.error }, { status: consumed.status });
+    }
+
     const rows = await db.select().from(users).where(eq(users.email, email)).limit(1);
     const user = rows[0];
-    if (!user?.passwordHash || !(await verifyPassword(password, user.passwordHash))) {
+    if (!user?.passwordHash) {
       return Response.json(
         { success: false, error: "Email or password is incorrect" },
         { status: 401 },
@@ -31,7 +37,7 @@ export async function POST(req: Request) {
     await setSessionCookie(user.id);
     return Response.json({ success: true, user: toPublicUser(user) });
   } catch (error) {
-    console.error("Login failed", error);
+    console.error("Login failed", error instanceof Error ? error.name : "error");
     return Response.json({ success: false, error: "Could not sign in" }, { status: 500 });
   }
 }
