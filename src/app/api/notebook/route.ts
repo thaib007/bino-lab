@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { observationLogs, users } from "@/db/schema";
+import { currentStudent, loginRequired } from "@/lib/current-user";
 import { desc, eq, and } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
 
@@ -7,16 +8,14 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
   try {
+    const user = await currentStudent();
+    if (!user) {
+      return Response.json({ success: true, authenticated: false, logs: [], totalCount: 0 });
+    }
     await seedDatabase();
     const { searchParams } = new URL(req.url);
     const subjectFilter = searchParams.get("subject");
     const experimentFilter = searchParams.get("experimentId");
-
-    const studentUsers = await db.select().from(users).limit(1);
-    if (studentUsers.length === 0) {
-      return Response.json({ success: true, logs: [] });
-    }
-    const user = studentUsers[0];
 
     const conditions = [eq(observationLogs.userId, user.id)];
     if (subjectFilter) {
@@ -57,11 +56,8 @@ export async function POST(req: Request) {
       percentageError,
     } = body;
 
-    const studentUsers = await db.select().from(users).limit(1);
-    if (studentUsers.length === 0) {
-      return Response.json({ success: false, error: "No user found" }, { status: 404 });
-    }
-    const user = studentUsers[0];
+    const user = await currentStudent();
+    if (!user) return loginRequired();
 
     const [newLog] = await db
       .insert(observationLogs)
@@ -100,11 +96,8 @@ export async function DELETE(req: Request) {
     const { searchParams } = new URL(req.url);
     const logId = searchParams.get("id");
 
-    const studentUsers = await db.select().from(users).limit(1);
-    if (studentUsers.length === 0) {
-      return Response.json({ success: false, error: "No user found" }, { status: 404 });
-    }
-    const user = studentUsers[0];
+    const user = await currentStudent();
+    if (!user) return loginRequired();
 
     if (logId) {
       const deleted = await db

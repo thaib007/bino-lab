@@ -67,7 +67,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The six benches render without a database. Profile, notebook, badges, weekly report, and `/api/health` answer only after `DATABASE_URL` points at Postgres and the tables exist:
+The six benches render without a database. Register and login live at `/login`. Profile, notebook, badges, weekly report, and `/api/health` answer only after `DATABASE_URL` points at Postgres and the tables exist. The first register also creates the `users` table, including `password_hash`, when that URL is set:
 
 ```bash
 npx drizzle-kit push
@@ -77,7 +77,8 @@ npx drizzle-kit push
 
 | Variable | Required | Use |
 | --- | --- | --- |
-| `DATABASE_URL` | For saved progress | Neon or Supabase Postgres URL |
+| `DATABASE_URL` | For saved progress and accounts | Neon or Supabase Postgres URL |
+| `AUTH_SECRET` | For the login cookie in production | Long random string. A dev fallback exists, but production should set its own |
 | `NEXT_PUBLIC_APP_URL` | No | Canonical URL in `robots.txt` and `sitemap.xml` |
 
 ## API
@@ -85,7 +86,11 @@ npx drizzle-kit push
 | Method | Path | Role |
 | --- | --- | --- |
 | `GET` `POST` | `/api/simulation` | Formulas and a calculation for one practical |
-| `GET` `POST` | `/api/profile` | Student card, XP, language |
+| `POST` | `/api/auth/register` | Create a student account and set the session cookie |
+| `POST` | `/api/auth/login` | Sign in with email and password |
+| `POST` | `/api/auth/logout` | Clear the session cookie |
+| `GET` | `/api/auth/me` | Current student, or `authenticated: false` |
+| `GET` `POST` | `/api/profile` | Signed-in student card, XP, language |
 | `GET` `POST` `DELETE` | `/api/notebook` | Lab-notebook rows |
 | `GET` | `/api/experiments` | Practical catalog (seeds on first read) |
 | `GET` | `/api/badges` | Badge catalog |
@@ -108,6 +113,8 @@ Set `DATABASE_URL` on the host before expecting notebook or XP to stick. `vercel
 
 ```
 src/app/page.tsx          lab shell
+src/app/login/page.tsx    register and login
+src/components/AuthScreen.tsx
 src/components/labs       six practical benches
 src/components            notebook, rewards, coach, API explorer
 src/app/api               calculation and progress routes

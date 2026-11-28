@@ -1,5 +1,6 @@
 import { db } from "@/db";
-import { badges, userBadges, users } from "@/db/schema";
+import { badges, userBadges } from "@/db/schema";
+import { currentStudent } from "@/lib/current-user";
 import { eq } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
 
@@ -10,11 +11,10 @@ export async function GET() {
     await seedDatabase();
     const allBadges = await db.select().from(badges);
 
-    const studentUsers = await db.select().from(users).limit(1);
+    const user = await currentStudent();
     let unlockedBadgeIds: string[] = [];
 
-    if (studentUsers.length > 0) {
-      const user = studentUsers[0];
+    if (user) {
       const unlocked = await db
         .select({ badgeId: userBadges.badgeId })
         .from(userBadges)

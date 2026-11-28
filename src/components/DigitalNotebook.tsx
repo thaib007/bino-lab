@@ -17,6 +17,7 @@ import {
 import { Language, ObservationLog, StudentProfile } from "@/types";
 import { t } from "@/lib/translations";
 import { labAudio } from "@/lib/audio";
+import { AccountPrompt } from "@/components/AccountPrompt";
 
 interface DigitalNotebookProps {
   lang: Language;
@@ -72,6 +73,7 @@ export const DigitalNotebook: React.FC<DigitalNotebookProps> = ({
 
   return (
     <div className="space-y-6">
+      {!student && <AccountPrompt lang={lang} />}
       {/* Header Banner */}
       <div className="bg-slate-800/80 rounded-2xl p-5 border border-cyan-500/20 shadow-xl backdrop-blur-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -88,8 +90,8 @@ export const DigitalNotebook: React.FC<DigitalNotebookProps> = ({
         {/* Student summary badge */}
         <div className="flex items-center gap-3 bg-slate-900/80 px-4 py-2 rounded-xl border border-slate-700 text-xs">
           <div className="text-right">
-            <span className="font-bold text-white block">{student?.name || "তানভীর হাসান"}</span>
-            <span className="text-slate-400 text-[11px]">{student?.institution || "DRMC Dhaka"}</span>
+            <span className="font-bold text-white block">{student?.name || (lang === "bn" ? "অতিথি" : "Guest")}</span>
+            <span className="text-slate-400 text-[11px]">{student?.institution || (lang === "bn" ? "লগইন করা হয়নি" : "Not signed in")}</span>
           </div>
           <div className="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold font-mono">
             {logs.length}
@@ -304,15 +306,15 @@ export const DigitalNotebook: React.FC<DigitalNotebookProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-100 p-3 rounded-xl text-xs font-mono mb-4 border border-slate-300">
               <div>
                 <span className="text-slate-500 block text-[10px]">শিক্ষার্থীর নাম:</span>
-                <span className="font-bold text-slate-900">{student?.name || "তানভীর হাসান"}</span>
+                <span className="font-bold text-slate-900">{student?.name || "—"}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">রোল নম্বর:</span>
-                <span className="font-bold text-slate-900">2026-DRMC-1042</span>
+                <span className="font-bold text-slate-900">{student?.id ?? "—"}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">শ্রেণি ও বিভাগ:</span>
-                <span className="font-bold text-slate-900">{student?.grade || "Class 10 (বিজ্ঞান)"}</span>
+                <span className="font-bold text-slate-900">{student?.grade || "—"}</span>
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">তারিখ:</span>

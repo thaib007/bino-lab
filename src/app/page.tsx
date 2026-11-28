@@ -129,6 +129,16 @@ export default function BigyanLabApp() {
     setRefreshTrigger((prev) => prev + 1);
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch (err) {
+      console.error("Failed to log out:", err);
+    }
+    setStudent(null);
+    labAudio.playGlassClink();
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
       {/* Top Navigation */}
@@ -141,6 +151,7 @@ export default function BigyanLabApp() {
         soundEnabled={soundEnabled}
         onToggleSound={handleToggleSound}
         onOpenCoach={handleOpenGenericCoach}
+        onLogout={handleLogout}
       />
 
       {/* Sub-Header Banner with NCTB Badge & Experiment Switchers */}

@@ -18,6 +18,7 @@ import {
 import { Language, StudentProfile, BadgeItem } from "@/types";
 import { t } from "@/lib/translations";
 import { labAudio } from "@/lib/audio";
+import { AccountPrompt } from "@/components/AccountPrompt";
 
 interface RewardCenterProps {
   lang: Language;
@@ -54,7 +55,7 @@ export const RewardCenter: React.FC<RewardCenterProps> = ({
     loadBadges();
   }, [refreshTrigger]);
 
-  const currentXp = student?.xp || 680;
+  const currentXp = student?.xp ?? 0;
   const nextLevelXp = currentXp < 350 ? 350 : currentXp < 600 ? 600 : currentXp < 1000 ? 1000 : 1500;
   const progressPercent = Math.min(100, Math.round((currentXp / nextLevelXp) * 100));
 
@@ -81,6 +82,7 @@ export const RewardCenter: React.FC<RewardCenterProps> = ({
 
   return (
     <div className="space-y-6">
+      {!student && <AccountPrompt lang={lang} />}
       {/* Header Banner */}
       <div className="bg-slate-800/80 rounded-2xl p-5 border border-amber-500/20 shadow-xl backdrop-blur-sm">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -100,7 +102,7 @@ export const RewardCenter: React.FC<RewardCenterProps> = ({
             <Flame className="w-6 h-6 text-amber-400 animate-pulse" />
             <div>
               <span className="text-sm font-bold block">
-                {student?.streakDays || 4} {lang === "bn" ? "দিনের স্ট্রিক 🔥" : "Day Streak 🔥"}
+                {student?.streakDays ?? 0} {lang === "bn" ? "দিনের স্ট্রিক 🔥" : "Day Streak 🔥"}
               </span>
               <span className="text-[10px] text-amber-400/80">
                 {lang === "bn" ? "প্রতিদিনের ধারাবাহিক পরীক্ষণ" : "Consistent Lab Practice"}
@@ -114,7 +116,7 @@ export const RewardCenter: React.FC<RewardCenterProps> = ({
           <div className="flex items-center justify-between text-xs mb-1.5 font-mono">
             <div className="flex items-center gap-2">
               <span className="text-slate-400">{lang === "bn" ? "বর্তমান পদবী:" : "Current Rank:"}</span>
-              <span className="text-amber-400 font-bold">{student?.level || "Dr. Qudrat-i-Khuda Fellow"}</span>
+              <span className="text-amber-400 font-bold">{student?.level || (lang === "bn" ? "অতিথি" : "Guest")}</span>
             </div>
             <span className="text-emerald-400 font-bold">
               {currentXp} / {nextLevelXp} XP ({progressPercent}%)

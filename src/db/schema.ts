@@ -4,6 +4,7 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
+  passwordHash: text("password_hash"),
   role: text("role").default("student"), // student, teacher, parent
   grade: text("grade").default("Class 10"), // Class 9, Class 10 (SSC), Class 11, Class 12 (HSC)
   institution: text("institution").default("Dhaka Residential Model College"),

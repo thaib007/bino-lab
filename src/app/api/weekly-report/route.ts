@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { weeklyReports, users, observationLogs, userBadges, badges } from "@/db/schema";
+import { currentStudent, loginRequired } from "@/lib/current-user";
 import { desc, eq } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
 
@@ -7,12 +8,9 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
+    const user = await currentStudent();
+    if (!user) return loginRequired();
     await seedDatabase();
-    const studentUsers = await db.select().from(users).limit(1);
-    if (studentUsers.length === 0) {
-      return Response.json({ success: false, error: "No user found" }, { status: 404 });
-    }
-    const user = studentUsers[0];
 
     const reports = await db
       .select()
@@ -57,11 +55,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { teacherFeedback, parentEmail } = body;
 
-    const studentUsers = await db.select().from(users).limit(1);
-    if (studentUsers.length === 0) {
-      return Response.json({ success: false, error: "No user found" }, { status: 404 });
-    }
-    const user = studentUsers[0];
+    const user = await currentStudent();
+    if (!user) return loginRequired();
 
     if (parentEmail) {
       await db

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   FlaskConical,
   Atom,
@@ -16,6 +17,9 @@ import {
   Leaf,
   Terminal,
   Rocket,
+  LogIn,
+  LogOut,
+  UserPlus,
 } from "lucide-react";
 import { Language, StudentProfile } from "@/types";
 import { t } from "@/lib/translations";
@@ -29,6 +33,7 @@ interface NavbarProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenCoach: () => void;
+  onLogout: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -40,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   soundEnabled,
   onToggleSound,
   onOpenCoach,
+  onLogout,
 }) => {
   const currentT = t[lang];
 
@@ -70,27 +76,63 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Student Status Pills */}
           <div className="hidden md:flex items-center gap-3">
-            {/* Streak */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
-              <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
-              <span>{student?.streakDays || 4} {lang === "bn" ? "দিন স্ট্রিক" : "Day Streak"}</span>
-            </div>
-
-            {/* XP Pill */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{student?.xp || 680} {currentT.xp}</span>
-            </div>
-
-            {/* Level badge */}
-            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="truncate max-w-[150px]">{student?.level || "Young Researcher"}</span>
-            </div>
+            {student ? (
+              <>
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
+                  <Flame className="w-4 h-4 text-amber-400 animate-pulse" />
+                  <span>{student.streakDays ?? 0} {lang === "bn" ? "দিন স্ট্রিক" : "Day Streak"}</span>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>{student.xp ?? 0} {currentT.xp}</span>
+                </div>
+                <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                  <span className="truncate max-w-[150px]">{student.level}</span>
+                </div>
+              </>
+            ) : (
+              <span className="text-xs text-slate-400">
+                {lang === "bn" ? "লগইন করলে XP সেভ হবে" : "Log in to save your XP"}
+              </span>
+            )}
           </div>
 
-          {/* Action buttons: Sound, Coach, Lang */}
+          {/* Action buttons: Account, Sound, Coach, Lang */}
           <div className="flex items-center gap-2">
+            {student ? (
+              <>
+                <span className="hidden sm:inline max-w-[120px] truncate text-xs font-semibold text-emerald-200">
+                  {student.name}
+                </span>
+                <button
+                  onClick={onLogout}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition"
+                  title={lang === "bn" ? "লগআউট" : "Log out"}
+                >
+                  <LogOut className="w-4 h-4 text-rose-300" />
+                  <span className="hidden sm:inline">{lang === "bn" ? "লগআউট" : "Log out"}</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition"
+                >
+                  <LogIn className="w-4 h-4 text-emerald-300" />
+                  <span className="hidden sm:inline">{lang === "bn" ? "লগইন" : "Log in"}</span>
+                </Link>
+                <Link
+                  href="/login?mode=register"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span className="hidden sm:inline">{lang === "bn" ? "রেজিস্টার" : "Register"}</span>
+                </Link>
+              </>
+            )}
+
             {/* Safe mistake coach trigger */}
             <button
               onClick={onOpenCoach}

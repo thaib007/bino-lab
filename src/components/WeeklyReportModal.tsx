@@ -16,6 +16,7 @@ import {
 import { Language, StudentProfile } from "@/types";
 import { t } from "@/lib/translations";
 import { labAudio } from "@/lib/audio";
+import { AccountPrompt } from "@/components/AccountPrompt";
 
 interface WeeklyReportProps {
   lang: Language;
@@ -89,6 +90,7 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
 
   return (
     <div className="space-y-6">
+      {!student && <AccountPrompt lang={lang} />}
       {/* Header */}
       <div className="bg-slate-800/80 rounded-2xl p-5 border border-indigo-500/20 shadow-xl backdrop-blur-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -122,10 +124,10 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
                 {lang === "bn" ? "সপ্তাহ ১২ • শিক্ষাবর্ষ ২০২৬" : "Week 12 • Academic Session 2026"}
               </span>
               <h3 className="text-lg font-bold text-white mt-0.5">
-                {student?.name || "তানভীর হাসান (Tanvir Hasan)"}
+                {student?.name || (lang === "bn" ? "অতিথি শিক্ষার্থী" : "Guest student")}
               </h3>
               <p className="text-xs text-indigo-300">
-                {student?.institution || "ঢাকা রেসিডেনসিয়াল মডেল কলেজ"} • {student?.grade || "Class 10 (SSC Candidate)"}
+                {student?.institution || (lang === "bn" ? "লগইন করা হয়নি" : "Not signed in")} • {student?.grade || "—"}
               </p>
             </div>
 
@@ -237,7 +239,7 @@ export const WeeklyReport: React.FC<WeeklyReportProps> = ({
               <input
                 type="text"
                 disabled
-                value={student?.teacherCode || "BD-DRMC-PHY-2026"}
+                value={student?.teacherCode || "—"}
                 className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-300 font-mono cursor-not-allowed"
               />
               <span className="text-[10px] text-slate-500 mt-1 block">
