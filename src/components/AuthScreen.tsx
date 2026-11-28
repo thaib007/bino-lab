@@ -171,8 +171,8 @@ export function AuthScreen() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      <header className="border-b border-emerald-500/20 bg-slate-900/95">
+    <main className="min-h-screen bg-transparent text-slate-100 flex flex-col">
+      <header className="border-b border-white/15 bg-slate-950/40 backdrop-blur-2xl backdrop-saturate-150">
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <div className="relative p-2 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500">
@@ -199,7 +199,7 @@ export function AuthScreen() {
       </header>
 
       <div className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 shadow-xl p-6 sm:p-8">
+        <div className="w-full max-w-md rounded-2xl border border-white/15 bg-slate-900/80 p-6 sm:p-8">
           <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-800/80 border border-slate-700 mb-6">
             <button
               type="button"

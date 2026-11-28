@@ -140,7 +140,7 @@ export default function BigyanLabApp() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-transparent text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
       {/* Top Navigation */}
       <Navbar
         lang={lang}
@@ -155,7 +155,7 @@ export default function BigyanLabApp() {
       />
 
       {/* Sub-Header Banner with NCTB Badge & Experiment Switchers */}
-      <div className="bg-slate-900/60 border-b border-slate-800 py-3">
+      <div className="border-b border-white/10 bg-slate-950/30 backdrop-blur-xl py-3">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           {/* Active Lab Indicator */}
           <div className="flex items-center gap-2 text-xs">
@@ -169,7 +169,7 @@ export default function BigyanLabApp() {
 
           {/* Sub-Experiment Switcher for Physics */}
           {activeTab === "physics" && (
-            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700 text-xs font-semibold">
+            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-white/15 text-xs font-semibold">
               <button
                 onClick={() => {
                   setPhysicsSubLab("pendulum");
@@ -202,7 +202,7 @@ export default function BigyanLabApp() {
 
           {/* Sub-Experiment Switcher for Chemistry */}
           {activeTab === "chemistry" && (
-            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700 text-xs font-semibold">
+            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-white/15 text-xs font-semibold">
               <button
                 onClick={() => {
                   setChemistrySubLab("titration");
@@ -235,7 +235,7 @@ export default function BigyanLabApp() {
 
           {/* Sub-Experiment Switcher for Biology */}
           {activeTab === "biology" && (
-            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-slate-700 text-xs font-semibold">
+            <div className="flex items-center gap-1.5 bg-slate-800/80 p-1 rounded-xl border border-white/15 text-xs font-semibold">
               <button
                 onClick={() => {
                   setBiologySubLab("microscope");
@@ -374,7 +374,7 @@ export default function BigyanLabApp() {
       />
 
       {/* Footer */}
-      <footer className="bg-slate-900 border-t border-slate-800 text-xs text-slate-400 py-6 mt-12">
+      <footer className="border-t border-white/10 bg-slate-950/35 backdrop-blur-xl text-xs text-slate-400 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-200">বিজ্ঞানাগার (BigyanLab BD)</span>
