@@ -47,8 +47,6 @@ Each bench has a stopwatch or live meter, a reset, and **ল্যাব খা�
 - **ডিজিটাল ল্যাব খাতা** keeps readings, result, and percentage error.
 - **পদক ও এক্সপি** tracks streak, level, and badges named for Bangladeshi scientists (S. N. Bose, Qudrat-i-Khuda, J. C. Bose, Jamal Nazrul Islam, and others).
 - **সাপ্তাহিক রিপোর্ট** summarizes the week for a student, parent, or teacher.
-- **API console** and **deploy guide** sit in the same app, so the calculation engine is visible.
-- **Flutter blueprint** is an in-app plan for a future mobile client. The shipped product is this web lab.
 
 The leaderboard on `/api/leaderboard` is a sample roster for the demo. Profile, notebook, badges, and the weekly report need Postgres.
 
@@ -119,7 +117,7 @@ src/app/page.tsx          lab shell
 src/app/login/page.tsx    register and login
 src/components/AuthScreen.tsx
 src/components/labs       six practical benches
-src/components            notebook, rewards, coach, API explorer
+src/components            notebook, rewards, coach
 src/app/api               calculation and progress routes
 src/db                    Drizzle schema and seed
 src/lib/translations.ts   Bangla and English copy

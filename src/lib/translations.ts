@@ -9,10 +9,7 @@ export const t = {
     notebookTab: "ডিজিটাল ল্যাব খাতা",
     rewardsTab: "পদক ও এক্সপি",
     reportTab: "সাপ্তাহিক রিপোর্ট",
-    flutterHubTab: "ফ্লাটার কোড হাব (Flutter Hub)",
-    apiTab: "এপিআই কনসোল (API Docs)",
-    deployTab: "ডিপ্লয় গাইড (Deploy)",
-    
+
     // Quick Stats
     xp: "এক্সপি (XP)",
     level: "বিজ্ঞানীর পর্যায়",
@@ -140,9 +137,6 @@ export const t = {
     notebookTab: "Digital Lab Notebook",
     rewardsTab: "Badges & XP",
     reportTab: "Weekly Report",
-    flutterHubTab: "Flutter Code Hub",
-    apiTab: "API Console",
-    deployTab: "Deploy Hub",
 
     // Quick Stats
     xp: "XP",

@@ -8,15 +8,12 @@ import {
   BookOpen,
   Award,
   FileText,
-  Code2,
   Volume2,
   VolumeX,
   Flame,
   Sparkles,
   ShieldCheck,
   Leaf,
-  Terminal,
-  Rocket,
   LogIn,
   LogOut,
   UserPlus,
@@ -236,42 +233,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <FileText className="w-4 h-4 text-indigo-400" />
             <span>{currentT.reportTab}</span>
-          </button>
-
-          <button
-            onClick={() => onSelectTab("flutter-hub")}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
-              activeTab === "flutter-hub"
-                ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
-            }`}
-          >
-            <Code2 className="w-4 h-4 text-purple-400" />
-            <span>{currentT.flutterHubTab}</span>
-          </button>
-
-          <button
-            onClick={() => onSelectTab("api-explorer")}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
-              activeTab === "api-explorer"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
-            }`}
-          >
-            <Terminal className="w-4 h-4 text-emerald-400" />
-            <span>{currentT.apiTab}</span>
-          </button>
-
-          <button
-            onClick={() => onSelectTab("deploy-hub")}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
-              activeTab === "deploy-hub"
-                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
-            }`}
-          >
-            <Rocket className="w-4 h-4 text-cyan-400" />
-            <span>{currentT.deployTab}</span>
           </button>
         </div>
       </div>

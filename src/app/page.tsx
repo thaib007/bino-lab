@@ -11,9 +11,6 @@ import { PhotosynthesisLab } from "@/components/labs/PhotosynthesisLab";
 import { DigitalNotebook } from "@/components/DigitalNotebook";
 import { RewardCenter } from "@/components/RewardCenter";
 import { WeeklyReport } from "@/components/WeeklyReportModal";
-import { FlutterBlueprintHub } from "@/components/FlutterBlueprintHub";
-import { ApiExplorer } from "@/components/ApiExplorer";
-import { DeploymentHub } from "@/components/DeploymentHub";
 import { SafeMistakeCoach } from "@/components/SafeMistakeCoach";
 import { Language, StudentProfile } from "@/types";
 import { labAudio } from "@/lib/audio";
@@ -353,15 +350,6 @@ export default function BigyanLabApp() {
             refreshTrigger={refreshTrigger}
           />
         )}
-
-        {/* Flutter Architecture Blueprint & Code Hub */}
-        {activeTab === "flutter-hub" && <FlutterBlueprintHub lang={lang} />}
-
-        {/* API Explorer & Documentation Console */}
-        {activeTab === "api-explorer" && <ApiExplorer lang={lang} />}
-
-        {/* Production Deployment Hub & Release Matrix */}
-        {activeTab === "deploy-hub" && <DeploymentHub lang={lang} />}
       </main>
 
       {/* Safe Mistake Coach Modal */}
