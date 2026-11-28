@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
+const themeBoot = `(function(){try{var saved=localStorage.getItem("bigyanlab-theme");var light=saved==="light"||(saved!=="dark"&&window.matchMedia("(prefers-color-scheme: light)").matches);var root=document.documentElement;root.classList.toggle("light",light);root.classList.toggle("dark",!light);}catch(e){}})();`;
+
 export const viewport: Viewport = {
   themeColor: "#10b981",
   width: "device-width",
@@ -24,8 +26,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="bn" className="dark">
+    <html lang="bn" className="dark" suppressHydrationWarning>
       <body className="bg-slate-950 text-slate-100 antialiased min-h-screen">
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         {children}
       </body>
     </html>

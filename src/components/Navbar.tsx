@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Language, StudentProfile } from "@/types";
 import { t } from "@/lib/translations";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface NavbarProps {
   lang: Language;
@@ -148,6 +149,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
             </button>
+
+            <ThemeToggle lang={lang} />
 
             {/* Language Toggle */}
             <button

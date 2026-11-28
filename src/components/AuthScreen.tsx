@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Atom, FlaskConical } from "lucide-react";
 import { Language } from "@/types";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 type Mode = "login" | "register";
 
@@ -186,7 +187,9 @@ export function AuthScreen() {
               <p className="text-[11px] text-slate-400">{text.tag}</p>
             </div>
           </Link>
-          <button
+          <div className="flex items-center gap-2">
+            <ThemeToggle lang={lang} />
+            <button
             type="button"
             onClick={() => setLang((prev) => (prev === "bn" ? "en" : "bn"))}
             className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700"
@@ -194,7 +197,8 @@ export function AuthScreen() {
             <span className={lang === "bn" ? "text-emerald-400 font-bold" : "text-slate-400"}>বাং</span>
             <span className="text-slate-500"> / </span>
             <span className={lang === "en" ? "text-cyan-400 font-bold" : "text-slate-400"}>EN</span>
-          </button>
+            </button>
+          </div>
         </div>
       </header>
 
