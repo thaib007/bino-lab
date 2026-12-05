@@ -1,4 +1,4 @@
-name: BigyanLab BD CI/CD Pipeline
+name: Bino Lab CI/CD Pipeline
 
 on:
   push:

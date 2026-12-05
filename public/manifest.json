@@ -1,6 +1,6 @@
 {
-  "name": "বিজ্ঞানাগার (BigyanLab BD)",
-  "short_name": "BigyanLab",
+  "name": "Bino Lab",
+  "short_name": "Bino Lab",
   "description": "এনসিটিবি পাঠ্যক্রমভিত্তিক গ্যামিফায়েড ভার্চুয়াল সায়েন্স ল্যাব (Physics, Chemistry, Biology)",
   "start_url": "/",
   "display": "standalone",

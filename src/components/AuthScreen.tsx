@@ -12,7 +12,7 @@ const GRADES = ["Class 9", "Class 10", "Class 11", "Class 12"] as const;
 
 const copy = {
   bn: {
-    brand: "বিজ্ঞানাগার",
+    brand: "Bino Lab",
     tag: "গ্যামিফায়েড ভার্চুয়াল সায়েন্স ল্যাব",
     login: "লগইন",
     register: "রেজিস্টার",
@@ -59,7 +59,7 @@ const copy = {
     } as Record<string, string>,
   },
   en: {
-    brand: "BigyanLab BD",
+    brand: "Bino Lab",
     tag: "Gamified Virtual Science Lab",
     login: "Log in",
     register: "Register",

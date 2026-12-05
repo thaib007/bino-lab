@@ -17,7 +17,7 @@ import { labAudio } from "@/lib/audio";
 import { Atom, FlaskConical, Sparkles, ShieldCheck, Flame, BookOpen, Layers } from "lucide-react";
 import confetti from "canvas-confetti";
 
-export default function BigyanLabApp() {
+export default function BinoLabApp() {
   const [lang, setLang] = useState<Language>("bn");
   const [activeTab, setActiveTab] = useState<string>("physics");
   const [physicsSubLab, setPhysicsSubLab] = useState<"pendulum" | "ohms">("pendulum");
@@ -365,7 +365,7 @@ export default function BigyanLabApp() {
       <footer className="border-t border-white/10 bg-slate-950/35 backdrop-blur-xl text-xs text-slate-400 py-6 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-200">বিজ্ঞানাগার (BigyanLab BD)</span>
+            <span className="font-bold text-slate-200">Bino Lab</span>
             <span>•</span>
             <span>NCTB Virtual Science Laboratory for Bangladesh</span>
           </div>

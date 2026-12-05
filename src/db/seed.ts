@@ -181,13 +181,13 @@ export async function seedDatabase() {
     await db.insert(experiments).values(experimentData).onConflictDoNothing();
 
     // Seed Sample Student User
-    let student = await db.select().from(users).where(eq(users.email, "student.tanvir@bigyanlab.bd")).limit(1);
+    let student = await db.select().from(users).where(eq(users.email, "student.tanvir@binolab.app")).limit(1);
     let studentId: number;
 
     if (student.length === 0) {
       const [newStudent] = await db.insert(users).values({
         name: "তানভীর হাসান (Tanvir Hasan)",
-        email: "student.tanvir@bigyanlab.bd",
+        email: "student.tanvir@binolab.app",
         role: "student",
         grade: "Class 10 (SSC Candidate)",
         institution: "ঢাকা রেসিডেনসিয়াল মডেল কলেজ (DRMC)",

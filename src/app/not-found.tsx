@@ -24,7 +24,7 @@ export default function NotFound() {
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-lg shadow-emerald-500/20"
         >
           <Home className="w-4 h-4" />
-          <span>বিজ্ঞানাগার মূল পাতায় ফিরে যান</span>
+          <span>Bino Lab মূল পাতায় ফিরে যান</span>
         </Link>
       </div>
     </div>

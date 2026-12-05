@@ -16,7 +16,7 @@ export type RegisterPayload = {
 };
 
 function authSecret() {
-  return process.env.AUTH_SECRET || "bigyanlab-dev-only-change-in-production";
+  return process.env.AUTH_SECRET || "binolab-dev-only-change-in-production";
 }
 
 function hashCode(purpose: CodePurpose, email: string, code: string) {

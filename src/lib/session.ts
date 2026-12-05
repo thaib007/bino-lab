@@ -1,11 +1,11 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 
-export const SESSION_COOKIE = "bigyanlab_session";
+export const SESSION_COOKIE = "binolab_session";
 const FOURTEEN_DAYS = 60 * 60 * 24 * 14;
 
 function authSecret() {
-  return process.env.AUTH_SECRET || "bigyanlab-dev-only-change-in-production";
+  return process.env.AUTH_SECRET || "binolab-dev-only-change-in-production";
 }
 
 function sign(payload: string) {

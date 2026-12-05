@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="বিজ্ঞানাগার · BigyanLab BD" width="100%" />
+  <img src="docs/banner.svg" alt="Bino Lab" width="100%" />
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 ## Why this exists
 
-School practicals are hard to repeat at home. BigyanLab BD lets a student change the length of a pendulum, drip a burette, or focus a microscope, then write the reading in a digital lab notebook. Mistakes open a coach instead of a red mark. XP, streaks, and scientist badges keep the session going.
+School practicals are hard to repeat at home. Bino Lab lets a student change the length of a pendulum, drip a burette, or focus a microscope, then write the reading in a digital lab notebook. Mistakes open a coach instead of a red mark. XP, streaks, and scientist badges keep the session going.
 
 The interface is Bangla first, with an English toggle.
 

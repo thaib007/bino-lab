@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { Language } from "@/types";
 
-const STORAGE_KEY = "bigyanlab-theme";
+const STORAGE_KEY = "binolab-theme";
 
 export function applyTheme(theme: "light" | "dark") {
   document.documentElement.classList.toggle("light", theme === "light");

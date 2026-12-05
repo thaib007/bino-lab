@@ -1,6 +1,6 @@
 export const t = {
   bn: {
-    appName: "বিজ্ঞানাগার (BigyanLab BD)",
+    appName: "Bino Lab",
     appTagline: "এনসিটিবি পাঠ্যক্রমভিত্তিক গ্যামিফায়েড ভার্চুয়াল সায়েন্স ল্যাব",
     nctbCurriculum: "এনসিটিবি ৯ম-১০ম (এসএসসি) ও ১১শ-১২শ (এইচএসসি)",
     physicsTab: "পদার্থবিজ্ঞান ল্যাব",
@@ -128,7 +128,7 @@ export const t = {
     sendReport: "রিপোর্ট আপডেট করুন",
   },
   en: {
-    appName: "BigyanLab BD (বিজ্ঞানাগার)",
+    appName: "Bino Lab",
     appTagline: "NCTB Curriculum-Aligned Gamified Virtual Science Lab",
     nctbCurriculum: "NCTB Class 9-10 (SSC) & 11-12 (HSC)",
     physicsTab: "Physics Lab",

@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return Response.json({
     success: true,
-    message: "BigyanLab Simulation Calculation Engine API",
+    message: "Bino Lab Simulation Calculation Engine API",
     supportedExperiments: [
       {
         id: "pendulum",
