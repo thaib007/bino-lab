@@ -1,5 +1,5 @@
 # ==========================================
-# BigyanLab BD - Production Multi-Stage Dockerfile
+# Bino Lab - Production Multi-Stage Dockerfile
 # ==========================================
 
 # Stage 1: Dependencies

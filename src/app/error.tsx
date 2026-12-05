@@ -11,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Global application error:", error);
+    console.error("Global application error", error.digest ?? error.name);
   }, [error]);
 
   return (

@@ -3,6 +3,7 @@ import { users, userBadges, badges } from "@/db/schema";
 import { currentStudent, loginRequired, toPublicUser } from "@/lib/current-user";
 import { eq, desc } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
+import { logServerError, serverError } from "@/lib/public-error";
 
 export const dynamic = "force-dynamic";
 
@@ -35,8 +36,8 @@ export async function GET() {
       badges: studentBadges,
     });
   } catch (error) {
-    console.error("Failed to fetch profile:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to fetch profile", error);
+    return serverError();
   }
 }
 
@@ -87,7 +88,7 @@ export async function POST(req: Request) {
 
     return Response.json({ success: true, user: toPublicUser(updatedUser) });
   } catch (error) {
-    console.error("Failed to update profile:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to update profile", error);
+    return serverError();
   }
 }

@@ -65,20 +65,18 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The six benches render without a database. Register and login live at `/login`. Profile, notebook, badges, weekly report, and `/api/health` answer only after `DATABASE_URL` points at Postgres and the tables exist. The first register also creates the `users` table, including `password_hash`, when that URL is set:
+The six benches render without a database. Register and login live at `/login`. Profile, notebook, badges, and the weekly report need Postgres. Copy `.env.example` to `.env` and keep that file private.
 
 ```bash
 npx drizzle-kit push
 ```
 
-`drizzle.config.json` currently points at a local database. Point `dbCredentials.url` at the same database as `DATABASE_URL` before pushing the schema.
-
 | Variable | Required | Use |
 | --- | --- | --- |
-| `DATABASE_URL` | For saved progress and accounts | Neon or Supabase Postgres URL |
-| `AUTH_SECRET` | For the login cookie in production | Long random string. A dev fallback exists, but production should set its own |
-| `SMTP_USER` `SMTP_PASS` | To email the 6-digit code | Gmail or another SMTP account. `SMTP_HOST` defaults to `smtp.gmail.com` and `SMTP_PORT` to `465` |
-| `RESEND_API_KEY` | Alternative to SMTP | Sends the same code through Resend |
+| `DATABASE_URL` | For saved progress and accounts | Postgres connection string, only in `.env` or on the host |
+| `AUTH_SECRET` | Yes, in production | Long random string, only on the host |
+| `SMTP_USER` `SMTP_PASS` | To email the login code | Mail account. See `.env.example` |
+| `RESEND_API_KEY` | Alternative to SMTP | Sends the same code |
 | `NEXT_PUBLIC_APP_URL` | No | Canonical URL in `robots.txt` and `sitemap.xml` |
 
 ## API
@@ -86,19 +84,19 @@ npx drizzle-kit push
 | Method | Path | Role |
 | --- | --- | --- |
 | `GET` `POST` | `/api/simulation` | Formulas and a calculation for one practical |
-| `POST` | `/api/auth/email-code` | Email a 6-digit code for register or login |
+| `POST` | `/api/auth/email-code` | Email a code for register or login |
 | `POST` | `/api/auth/register` | Create the account after the email code matches |
 | `POST` | `/api/auth/login` | Sign in after the email code matches |
 | `POST` | `/api/auth/logout` | Clear the session cookie |
-| `GET` | `/api/auth/me` | Current student, or `authenticated: false` |
-| `GET` `POST` | `/api/profile` | Signed-in student card, XP, language |
+| `GET` | `/api/auth/me` | Current student, or signed out |
+| `GET` `POST` | `/api/profile` | Signed-in student card |
 | `GET` `POST` `DELETE` | `/api/notebook` | Lab-notebook rows |
-| `GET` | `/api/experiments` | Practical catalog (seeds on first read) |
+| `GET` | `/api/experiments` | Practical catalog |
 | `GET` | `/api/badges` | Badge catalog |
 | `GET` `POST` | `/api/weekly-report` | Week summary |
 | `GET` `POST` | `/api/mistake-coach` | Cause and a safer next step |
 | `GET` | `/api/leaderboard` | Sample ranking |
-| `GET` | `/api/health` | `select 1` against Postgres |
+| `GET` | `/api/health` | Service check |
 
 ## Deploy
 

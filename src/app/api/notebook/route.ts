@@ -3,6 +3,7 @@ import { observationLogs, users } from "@/db/schema";
 import { currentStudent, loginRequired } from "@/lib/current-user";
 import { desc, eq, and } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
+import { logServerError, serverError } from "@/lib/public-error";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +38,8 @@ export async function GET(req: Request) {
       logs,
     });
   } catch (error) {
-    console.error("Failed to fetch observation logs:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to fetch observation logs", error);
+    return serverError();
   }
 }
 
@@ -86,8 +87,8 @@ export async function POST(req: Request) {
 
     return Response.json({ success: true, log: newLog });
   } catch (error) {
-    console.error("Failed to save observation log:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to save observation log", error);
+    return serverError();
   }
 }
 
@@ -118,7 +119,7 @@ export async function DELETE(req: Request) {
       { status: 400 }
     );
   } catch (error) {
-    console.error("Failed to delete observation log:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to delete observation log", error);
+    return serverError();
   }
 }

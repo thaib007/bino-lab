@@ -4,6 +4,7 @@ import { users } from "@/db/schema";
 import { clearEmailCode, isValidEmail, issueEmailCode, normalizeEmail } from "@/lib/email-code";
 import { mailIsConfigured, sendAuthCode } from "@/lib/mail";
 import { hashPassword, verifyPassword } from "@/lib/password";
+import { limitedResponse, requestAddress, takeRateLimit } from "@/lib/rate-limit";
 import { eq } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
@@ -16,15 +17,18 @@ function clean(value: unknown, max: number) {
 
 export async function POST(req: Request) {
   try {
+    const ipLimit = takeRateLimit(`send-ip:${requestAddress(req)}`, 20);
+    if (!ipLimit.ok) return limitedResponse(ipLimit.retryAfter);
+
     if (!process.env.DATABASE_URL) {
       return Response.json(
-        { success: false, error: "DATABASE_URL is not configured" },
+        { success: false, error: "Accounts are temporarily unavailable" },
         { status: 503 },
       );
     }
     if (!mailIsConfigured()) {
       return Response.json(
-        { success: false, error: "Email delivery is not configured" },
+        { success: false, error: "Could not send the email right now" },
         { status: 503 },
       );
     }
@@ -44,6 +48,8 @@ export async function POST(req: Request) {
     if (!isValidEmail(email)) {
       return Response.json({ success: false, error: "Enter a valid email" }, { status: 400 });
     }
+    const emailLimit = takeRateLimit(`send-email:${email}`, 5);
+    if (!emailLimit.ok) return limitedResponse(emailLimit.retryAfter);
     if (password.length < 8 || password.length > 128) {
       return Response.json(
         { success: false, error: "Password must be 8 to 128 characters" },

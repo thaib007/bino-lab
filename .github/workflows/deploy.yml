@@ -29,5 +29,4 @@ jobs:
       - name: Build Next.js Application
         run: npm run build
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
           NEXT_TELEMETRY_DISABLED: 1

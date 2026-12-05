@@ -42,7 +42,8 @@ const copy = {
       "Class 12": "দ্বাদশ শ্রেণি",
     },
     errors: {
-      "DATABASE_URL is not configured": "অ্যাকাউন্ট সেভ করার ডাটাবেস এখনো কানেক্ট করা হয়নি।",
+      "Accounts are temporarily unavailable": "অ্যাকাউন্ট এখন খোলা যাচ্ছে না। একটু পরে আবার চেষ্টা করো।",
+      "Too many attempts. Wait and try again.": "অনেকবার চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করো।",
       "Email or password is incorrect": "ইমেইল বা পাসওয়ার্ড মিলছে না।",
       "Name is too short": "নাম কমপক্ষে ২ অক্ষর হতে হবে।",
       "Enter a valid email": "সঠিক ইমেইল দাও।",
@@ -51,7 +52,7 @@ const copy = {
       "Could not create the account": "অ্যাকাউন্ট তৈরি হয়নি। আবার চেষ্টা করো।",
       "Could not sign in": "লগইন হয়নি। আবার চেষ্টা করো।",
       "Email is required": "ইমেইল দিতেই হবে।",
-      "Email delivery is not configured": "মেইল পাঠানোর সেটআপ এখনো হয়নি।",
+      "Could not send the email right now": "এই মুহূর্তে মেইল যাচ্ছে না। একটু পরে আবার চেষ্টা করো।",
       "Could not send the email code": "কোড মেইল যায়নি। আবার চেষ্টা করো।",
       "Wait a minute before asking for another code": "আরেকটা কোডের জন্য এক মিনিট অপেক্ষা করো।",
       "Enter the 6-digit code from your email": "মেইলে আসা ৬ সংখ্যার কোড দাও।",

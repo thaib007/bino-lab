@@ -4,8 +4,20 @@ import { cookies } from "next/headers";
 export const SESSION_COOKIE = "binolab_session";
 const FOURTEEN_DAYS = 60 * 60 * 24 * 14;
 
-function authSecret() {
-  return process.env.AUTH_SECRET || "binolab-dev-only-change-in-production";
+const DEV_ONLY_SECRET = "binolab-dev-only-change-in-production";
+const PUBLIC_PLACEHOLDER = "change-me-to-a-long-random-string";
+
+export function authSecret() {
+  const configured = process.env.AUTH_SECRET?.trim() ?? "";
+  const strong =
+    configured.length >= 32 &&
+    configured !== DEV_ONLY_SECRET &&
+    configured !== PUBLIC_PLACEHOLDER;
+  if (process.env.NODE_ENV === "production") {
+    if (!strong) throw new Error("Auth is not configured");
+    return configured;
+  }
+  return strong ? configured : DEV_ONLY_SECRET;
 }
 
 function sign(payload: string) {

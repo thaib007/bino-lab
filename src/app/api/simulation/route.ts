@@ -1,3 +1,5 @@
+import { logServerError, serverError } from "@/lib/public-error";
+
 export const dynamic = "force-dynamic";
 
 export async function GET() {
@@ -225,9 +227,7 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   } catch (error) {
-    return Response.json(
-      { success: false, error: String(error) },
-      { status: 500 }
-    );
+    logServerError("Simulation failed", error);
+    return serverError();
   }
 }

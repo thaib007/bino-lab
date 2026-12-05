@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { toPublicUser } from "@/lib/current-user";
 import { consumeEmailCode, isValidEmail, normalizeEmail } from "@/lib/email-code";
+import { limitedResponse, requestAddress, takeRateLimit } from "@/lib/rate-limit";
 import { setSessionCookie } from "@/lib/session";
 import { eq } from "drizzle-orm";
 
@@ -9,9 +10,12 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
+    const ipLimit = takeRateLimit(`confirm-ip:${requestAddress(req)}`, 30);
+    if (!ipLimit.ok) return limitedResponse(ipLimit.retryAfter);
+
     if (!process.env.DATABASE_URL) {
       return Response.json(
-        { success: false, error: "DATABASE_URL is not configured" },
+        { success: false, error: "Accounts are temporarily unavailable" },
         { status: 503 },
       );
     }
@@ -20,6 +24,8 @@ export async function POST(req: Request) {
     if (!email || !isValidEmail(email)) {
       return Response.json({ success: false, error: "Email is required" }, { status: 400 });
     }
+    const emailLimit = takeRateLimit(`confirm-email:${email}`, 10);
+    if (!emailLimit.ok) return limitedResponse(emailLimit.retryAfter);
 
     const consumed = await consumeEmailCode("login", email, String(body.code ?? ""));
     if (!consumed.ok) {

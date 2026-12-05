@@ -10,7 +10,7 @@ export async function GET() {
     }
     return Response.json({ success: true, authenticated: true, user: toPublicUser(user) });
   } catch (error) {
-    console.error("Session lookup failed", error);
+    console.error("Session lookup failed", error instanceof Error ? error.name : "error");
     return Response.json({ success: false, authenticated: false, user: null }, { status: 500 });
   }
 }

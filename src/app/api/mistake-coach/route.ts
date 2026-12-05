@@ -1,3 +1,5 @@
+import { logServerError, serverError } from "@/lib/public-error";
+
 export const dynamic = "force-dynamic";
 
 const mistakeRules = [
@@ -161,6 +163,7 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   } catch (error) {
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Mistake coach failed", error);
+    return serverError();
   }
 }

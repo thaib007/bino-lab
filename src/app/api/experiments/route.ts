@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { experiments } from "@/db/schema";
 import { seedDatabase } from "@/db/seed";
+import { logServerError, serverError } from "@/lib/public-error";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +11,7 @@ export async function GET() {
     const allExperiments = await db.select().from(experiments);
     return Response.json({ success: true, experiments: allExperiments });
   } catch (error) {
-    console.error("Failed to fetch experiments:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to fetch experiments", error);
+    return serverError();
   }
 }

@@ -3,6 +3,7 @@ import { weeklyReports, users, observationLogs, userBadges, badges } from "@/db/
 import { currentStudent, loginRequired } from "@/lib/current-user";
 import { desc, eq } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
+import { logServerError, serverError } from "@/lib/public-error";
 
 export const dynamic = "force-dynamic";
 
@@ -45,8 +46,8 @@ export async function GET() {
       badges: studentBadges,
     });
   } catch (error) {
-    console.error("Failed to fetch weekly report:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to fetch weekly report", error);
+    return serverError();
   }
 }
 
@@ -93,7 +94,7 @@ export async function POST(req: Request) {
 
     return Response.json({ success: true, report: newReport });
   } catch (error) {
-    console.error("Failed to generate weekly report:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to generate weekly report", error);
+    return serverError();
   }
 }

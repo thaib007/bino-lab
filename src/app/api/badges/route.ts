@@ -3,6 +3,7 @@ import { badges, userBadges } from "@/db/schema";
 import { currentStudent } from "@/lib/current-user";
 import { eq } from "drizzle-orm";
 import { seedDatabase } from "@/db/seed";
+import { logServerError, serverError } from "@/lib/public-error";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ export async function GET() {
 
     return Response.json({ success: true, badges: badgesWithStatus });
   } catch (error) {
-    console.error("Failed to fetch badges:", error);
-    return Response.json({ success: false, error: String(error) }, { status: 500 });
+    logServerError("Failed to fetch badges", error);
+    return serverError();
   }
 }

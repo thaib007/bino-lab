@@ -306,7 +306,7 @@ export async function seedDatabase() {
 
     return { success: true, message: "Database seeded successfully" };
   } catch (error) {
-    console.error("Error seeding database:", error);
-    return { success: false, error: String(error) };
+    console.error("Error seeding database", error instanceof Error ? error.name : "error");
+    return { success: false, error: "Something went wrong" };
   }
 }

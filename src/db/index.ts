@@ -9,7 +9,7 @@ const globalForDb = globalThis as typeof globalThis & {
 function requireDatabaseUrl() {
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) {
-    throw new Error("DATABASE_URL is required");
+    throw new Error("Database is unavailable");
   }
   return databaseUrl;
 }

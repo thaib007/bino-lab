@@ -66,5 +66,5 @@ export async function sendAuthCode(to: string, code: string, purpose: "register"
     return;
   }
 
-  throw new Error("Email delivery is not configured");
+  throw new Error("Could not send the email right now");
 }

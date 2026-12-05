@@ -1,6 +1,7 @@
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
 import { getPool } from "@/db";
 import { ensureAuthSchema } from "@/db/ensure-auth";
+import { authSecret } from "@/lib/session";
 
 const TEN_MINUTES = 10 * 60 * 1000;
 const RESEND_GAP_MS = 60 * 1000;
@@ -14,10 +15,6 @@ export type RegisterPayload = {
   grade: string;
   institution: string;
 };
-
-function authSecret() {
-  return process.env.AUTH_SECRET || "binolab-dev-only-change-in-production";
-}
 
 function hashCode(purpose: CodePurpose, email: string, code: string) {
   return createHmac("sha256", authSecret()).update(`${purpose}:${email}:${code}`).digest("hex");
